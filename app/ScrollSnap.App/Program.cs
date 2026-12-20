@@ -50,7 +50,7 @@ public sealed partial class Program : Application
         if(msg==0x312) Dispatcher.InvokeAsync(Capture);
         return 0;
     }
-    void Capture()=>MessageBox.Show("ScrollSnap ready");
+    
     protected override void OnExit(ExitEventArgs e)
     {
         UnregisterHotKey(source.Handle,1);
@@ -59,3 +59,4 @@ public sealed partial class Program : Application
         Log.CloseAndFlush();
     }
 }
+
