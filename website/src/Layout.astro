@@ -1,0 +1,20 @@
+---
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/dm-sans'
+import './style.css'
+const {title,description="Capture scrolling Windows apps with one shortcut. Stitch, mark and export locally with ScrollSnap."}=Astro.props
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/'
+---
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width"/>
+<title>{title} · ScrollSnap</title>
+<meta name="description" content={description}/><meta property="og:title" content={title+' · ScrollSnap'}/>
+<meta property="og:description" content={description}/><meta property="og:type" content="website"/>
+<meta property="og:image" content={new URL(base+'coast.svg',Astro.site)}/>
+<link rel="icon" href={base+'snap.ico'}/>
+</head><body>
+<header class="flex items-center justify-between"><a class="brand flex items-center gap-2" href={base}><img src={base+'snap.ico'} width="34" alt=""/>ScrollSnap</a>
+<nav class="flex items-center gap-7"><a class="hidden md:block" href={base+'#features'}>Features</a><a class="hidden md:block" href={base+'#faq'}>FAQ</a><a class="hidden sm:block" href={base+'changelog/'}>Changelog</a><a class="small" href={base+'download/'}>Download ↓</a></nav></header>
+<main><slot/></main>
+<footer class="flex flex-wrap gap-6"><span class="mr-auto">© 2026 ScrollSnap</span><a href={base+'privacy/'}>Privacy</a><a href={base+'changelog/'}>Changelog</a><a href="https://github.com/zubulika/ScrollSnap">GitHub ↗</a></footer>
+</body></html>

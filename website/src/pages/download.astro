@@ -1,0 +1,18 @@
+---
+import Layout from '../Layout.astro'
+const repo='zubulika/ScrollSnap'
+const releases='https://github.com/'+repo+'/releases'
+let url=releases+'/latest',hash=process.env.SETUP_HASH,version=process.env.SETUP_VERSION
+if(version && hash)url=releases+'/download/v'+version+'/ScrollSnap-Setup-'+version+'.exe'
+else if(!import.meta.env.DEV){
+ try{
+ const res=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{signal:AbortSignal.timeout(4000)})
+ const asset=(await res.json()).assets?.find((a:{name:string})=>/^ScrollSnap-Setup-.*\.exe$/.test(a.name))
+ if(asset){url=asset.browser_download_url;hash=asset.digest?.replace('sha256:','')}
+ }catch{}
+}
+---
+<Layout title="Download for Windows"><article><p class="label">WINDOWS X64</p><h1>Get ScrollSnap</h1><p>Windows 10 version 1903 or later, or Windows 11. Installs for your account without administrator access.</p>
+<a class="cta" href={url}>{url.endsWith('.exe')?'Download installer ↓':'Check GitHub releases ↗'}</a>
+<h3>SHA256</h3><p><code>{hash || 'See the release assets for the checksum when available.'}</code></p>
+<p>After installation, find the blue icon in your tray and press Ctrl + Shift + S.</p></article></Layout>
