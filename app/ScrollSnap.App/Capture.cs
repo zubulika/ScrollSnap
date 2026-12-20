@@ -25,8 +25,8 @@ public sealed partial class Program
             var r=selector.Area;
             if(r.Width<16||r.Height<32)return;
             await Task.Delay(220);
-            using var frames=new Frames(r);
-            using var image=await frames.Next();
+            
+            using var image=await new Scroller().Run(r,180,Stitch.Join);
             Clipboard.SetImage(ImageOf(image));
         }
         catch(Exception ex){Log.Error(ex,"Capture failed");MessageBox.Show(ex.Message);}
