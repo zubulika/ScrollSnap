@@ -11,3 +11,6 @@ Commit and verify each milestone in order.
 9. Validate pull requests and publish releases and Pages.
 Prefer local processing. Defer horizontal scrolling and ARM64 pending native runtime support.
 Local verification uses SDK 11 targeting .NET 8 and self-contained win-x64 tests because the shared .NET 8 runtime is absent.
+
+Development machine now has the system .NET 8 SDK and desktop runtime plus Inno Setup 6. Normal tests run framework-dependent. The self-contained build is for distribution only.
+Use Astro native hot reload on port 48371. Use a static travel-journal illustration as the demo placeholder. Release jobs stamp the SHA256 and version into Pages before publishing. The app has no updater.

@@ -1,0 +1,68 @@
+name: ScrollSnap
+on:
+  pull_request:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build app -c Release
+      - run: dotnet test app -c Release --no-build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: website
+      - run: npm run build
+        working-directory: website
+  release:
+    needs: verify
+    if: github.event_name == 'push'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe")) { choco install innosetup -y }
+          $version=$env:GITHUB_REF_NAME.Substring(1)
+          ./installer/build.ps1 -Version $version
+          $file="artifacts/ScrollSnap-Setup-$version.exe"
+          $hash=(Get-FileHash $file).Hash
+          "$hash  ScrollSnap-Setup-$version.exe" | Set-Content "$file.sha256" -Encoding ascii
+          "SETUP_HASH=$hash" >> $env:GITHUB_ENV
+          "SETUP_VERSION=$version" >> $env:GITHUB_ENV
+      - run: npm ci
+        working-directory: website
+      - run: npm run build
+        working-directory: website
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $file="artifacts/ScrollSnap-Setup-$env:SETUP_VERSION.exe"
+          gh release create $env:GITHUB_REF_NAME $file "$file.sha256" --verify-tag --generate-notes
+  deploy:
+    needs: release
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4
