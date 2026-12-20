@@ -27,10 +27,12 @@ public sealed partial class Program
             await Task.Delay(220);
             
             using var image=await new Scroller().Run(r,180,Stitch.Join);
-            Clipboard.SetImage(ImageOf(image));
+            var bitmap=ImageOf(image);
+            new Viewer(bitmap,Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)).Show();
         }
         catch(Exception ex){Log.Error(ex,"Capture failed");MessageBox.Show(ex.Message);}
         finally{busy=false;}
     }
 }
+
 

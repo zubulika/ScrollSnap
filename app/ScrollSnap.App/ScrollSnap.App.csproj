@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><ApplicationIcon>snap.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest><UseWPF>true</UseWPF></PropertyGroup><ItemGroup>
-<Resource Include="snap.ico"/><ProjectReference Include="../ScrollSnap.Core/ScrollSnap.Core.csproj"/>
-<PackageReference Include="H.NotifyIcon.Wpf" Version="2.1.3"/>
-<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0"/>
-<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1"/>
-<PackageReference Include="Serilog.Sinks.File" Version="6.0.0"/>
+<PackageReference Include="PDFsharp" Version="6.2.4" />
+<Resource Include="snap.ico" /><ProjectReference Include="../ScrollSnap.Core/ScrollSnap.Core.csproj" />
+<PackageReference Include="H.NotifyIcon.Wpf" Version="2.1.3" />
+<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+<PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
 </ItemGroup></Project>
 
