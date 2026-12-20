@@ -48,7 +48,7 @@ public sealed class Frames(Rect area):IDisposable
         finally{foreach(var p in new[]{abi,dx,d,ctx})if(p!=0)Marshal.Release(p);}
         pool=Direct3D11CaptureFramePool.CreateFreeThreaded(device,DirectXPixelFormat.B8G8R8A8UIntNormalized,2,item.Size);
         session=pool.CreateCaptureSession(item);
-        if(Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.Graphics.Capture.GraphicsCaptureSession","IsCursorCaptureEnabled"))
+        if(OperatingSystem.IsWindowsVersionAtLeast(10,0,19041))
             session.IsCursorCaptureEnabled=false;
         else throw new NotSupportedException();
         session.StartCapture();
