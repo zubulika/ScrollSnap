@@ -13,6 +13,7 @@ public partial class SettingsWindow : Window
     const int DwmcpRound = 2;
     readonly Func<Program.Options, bool, string?> save;
     readonly Action capture;
+    readonly Action checkForUpdates;
     Program.Options savedOptions;
     bool savedStartup;
 
@@ -20,11 +21,12 @@ public partial class SettingsWindow : Window
     static extern int DwmSetWindowAttribute(nint hwnd, uint attribute, ref int value, uint valueSize);
 
     internal SettingsWindow(Program.Options options, bool startWithWindows, Func<Program.Options, bool, string?> save,
-        Action capture, string productName, string version, bool isDevelopmentBuild)
+        Action capture, Action checkForUpdates, string productName, string version, bool isDevelopmentBuild)
     {
         InitializeComponent();
         this.save = save;
         this.capture = capture;
+        this.checkForUpdates = checkForUpdates;
         savedOptions = options;
         savedStartup = startWithWindows;
         Title = productName;
@@ -94,6 +96,7 @@ public partial class SettingsWindow : Window
     void SettingsNav_Click(object sender, RoutedEventArgs e) => ShowPage(SettingsPage);
     void AboutNav_Click(object sender, RoutedEventArgs e) => ShowPage(AboutPage);
     void StartCapture_Click(object sender, RoutedEventArgs e) => capture();
+    void CheckForUpdates_Click(object sender, RoutedEventArgs e) => checkForUpdates();
     void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
 
     void Maximize_Click(object sender, RoutedEventArgs e) =>

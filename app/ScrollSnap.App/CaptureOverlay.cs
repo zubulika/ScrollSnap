@@ -32,7 +32,7 @@ sealed class CaptureOverlay : Window
     {
         this.session = session;
         target = new(region.X, region.Y, region.Width, region.Height);
-        Title = "ScrollSnap capture controls";
+        Title = "Scroll Snapper capture controls";
         Width = 466; Height = 74;
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
@@ -43,7 +43,7 @@ sealed class CaptureOverlay : Window
         ShowActivated = false;
         Focusable = false;
 
-        AutomationProperties.SetName(this, "ScrollSnap capture controls");
+        AutomationProperties.SetName(this, "Scroll Snapper capture controls");
         AutomationProperties.SetLiveSetting(status, AutomationLiveSetting.Polite);
         var indicator = new Ellipse { Width = 7, Height = 7, Fill = new SolidColorBrush(Accent), Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
         var readout = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(5, 0, 10, 0) };

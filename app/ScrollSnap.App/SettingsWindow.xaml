@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
-        Title="ScrollSnap" Width="1080" Height="760" MinWidth="820" MinHeight="620"
+        Title="Scroll Snapper" Width="1080" Height="760" MinWidth="820" MinHeight="620"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
         StateChanged="Window_StateChanged"
         Background="#F4F7FC" Foreground="#17243A" FontFamily="Segoe UI"
@@ -282,8 +282,6 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <StackPanel Grid.Row="0">
-                            <TextBlock Text="YOUR WORKSPACE" FontSize="10" FontWeight="Bold"
-                                       Foreground="#64748B" Margin="10,0,0,10" />
                             <Button x:Name="HomeNavButton" Style="{StaticResource NavigationButtonStyle}"
                                     Click="HomeNav_Click"
                                     AutomationProperties.Name="Home">
@@ -347,10 +345,8 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <StackPanel Grid.Row="0">
-                                <TextBlock Text="SCROLLING CAPTURE, MADE SIMPLE" FontSize="10" FontWeight="Bold"
-                                           Foreground="{StaticResource AccentBrush}" />
                                 <TextBlock Text="Capture the whole page." FontSize="31" FontWeight="SemiBold"
-                                           Margin="0,8,0,4" Foreground="{StaticResource InkBrush}" />
+                                           Margin="0,0,0,4" Foreground="{StaticResource InkBrush}" />
                                 <TextBlock Text="Turn long pages into one image you can review, copy, or export."
                                            FontSize="13" Foreground="{StaticResource MutedBrush}" />
                             </StackPanel>
@@ -363,10 +359,8 @@
                                         <ColumnDefinition Width="220" />
                                     </Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="READY WHEN YOU ARE" FontSize="10" FontWeight="Bold"
-                                                   Foreground="#B8D0FA" />
                                         <TextBlock Text="One clean, continuous capture." FontSize="22" FontWeight="SemiBold"
-                                                   Margin="0,10,0,5" Foreground="#FFFFFF" TextWrapping="Wrap" />
+                                                   Margin="0,0,0,5" Foreground="#FFFFFF" TextWrapping="Wrap" />
                                         <TextBlock Text="Select a page area, let ScrollSnap follow it, then finish when you have everything."
                                                    FontSize="12" LineHeight="19" Foreground="#D9E4F6" TextWrapping="Wrap" MaxWidth="430" />
                                         <Button Style="{StaticResource PrimaryButtonStyle}"
@@ -447,9 +441,7 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <StackPanel Grid.Row="0">
-                            <TextBlock Text="MAKE IT YOURS" FontSize="10" FontWeight="Bold"
-                                       Foreground="{StaticResource AccentBrush}" />
-                            <TextBlock Text="Settings" FontSize="28" FontWeight="SemiBold" Margin="0,5,0,3"
+                            <TextBlock Text="Settings" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,3"
                                        Foreground="{StaticResource InkBrush}" />
                             <TextBlock Text="Tune scrolling, shortcuts, and where your captures go."
                                        FontSize="13" Foreground="{StaticResource MutedBrush}" />
@@ -543,11 +535,11 @@
                                             </CheckBox.Content>
                                         </CheckBox>
                                         <CheckBox x:Name="StartupToggle" Style="{StaticResource PreferenceToggleStyle}"
-                                                  AutomationProperties.Name="Start ScrollSnap with Windows" Margin="-12,0,-12,0">
+                                                  AutomationProperties.Name="Start Scroll Snapper with Windows" Margin="-12,0,-12,0">
                                             <CheckBox.Content>
                                                 <StackPanel>
                                                     <TextBlock Text="Start with Windows" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
-                                                    <TextBlock Text="Keep ScrollSnap ready in the system tray." FontSize="11"
+                                                    <TextBlock Text="Keep Scroll Snapper ready in the system tray." FontSize="11"
                                                                Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
                                                 </StackPanel>
                                             </CheckBox.Content>
@@ -578,9 +570,7 @@
 
                     <ScrollViewer x:Name="AboutPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                         <StackPanel Margin="42,38,42,38" MaxWidth="700" HorizontalAlignment="Left">
-                            <TextBlock Text="ABOUT" FontSize="10" FontWeight="Bold"
-                                       Foreground="{StaticResource AccentBrush}" />
-                            <TextBlock Text="ScrollSnap" FontSize="31" FontWeight="SemiBold" Margin="0,8,0,4"
+                            <TextBlock Text="Scroll Snapper" FontSize="31" FontWeight="SemiBold" Margin="0,0,0,4"
                                        Foreground="{StaticResource InkBrush}" />
                             <TextBlock Text="A calmer way to capture long pages on Windows. Select a region, scroll through it, and save one continuous image."
                                        FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" MaxWidth="560" />
@@ -590,11 +580,14 @@
                                     <TextBlock Text="Application version" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" />
                                     <TextBlock x:Name="VersionText" Text="1.0.0" FontSize="24" FontWeight="SemiBold"
                                                Foreground="{StaticResource InkBrush}" Margin="0,5,0,0" />
-                                    <TextBlock x:Name="AboutProductText" Text="ScrollSnap" FontSize="12"
+                                    <TextBlock x:Name="AboutProductText" Text="Scroll Snapper" FontSize="12"
                                                Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0" />
                                     <TextBlock x:Name="AboutDevelopmentText" Text="This development build keeps its settings, tray startup entry, and shortcut separate from the installed release."
                                                FontSize="12" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap"
                                                Margin="0,16,0,0" Visibility="Collapsed" />
+                                    <Button Content="Check for updates" Style="{StaticResource SecondaryButtonStyle}"
+                                            HorizontalAlignment="Left" Margin="0,18,0,0" Click="CheckForUpdates_Click"
+                                            AutomationProperties.Name="Check for updates" />
                                 </StackPanel>
                             </Border>
                         </StackPanel>

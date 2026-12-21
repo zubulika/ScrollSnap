@@ -1,13 +1,13 @@
 [Setup]
 AppId=ScrollSnap
-AppName=ScrollSnap
+AppName=Scroll Snapper
 AppVersion={#Version}
 DefaultDirName={localappdata}\Programs\ScrollSnap
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 MinVersion=10.0.18362
 OutputDir=..\artifacts
-OutputBaseFilename=ScrollSnap-Setup-{#Version}
+OutputBaseFilename=ScrollSnapper-Setup-{#Version}
 SetupIconFile=..\app\ScrollSnap.App\snap.ico
 UninstallDisplayIcon={app}\ScrollSnap.App.exe
 Compression=lzma2/fast
@@ -15,7 +15,7 @@ SolidCompression=yes
 [Files]
 Source: "..\artifacts\publish\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 [Icons]
-Name: "{userprograms}\ScrollSnap"; Filename: "{app}\ScrollSnap.App.exe"
+Name: "{userprograms}\Scroll Snapper"; Filename: "{app}\ScrollSnap.App.exe"
 [Tasks]
 Name: startup; Description: "Start with Windows"; Flags: unchecked
 [Registry]
@@ -25,4 +25,4 @@ Type: files; Name: "{app}\ScrollSnap.App.pdb"
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "ScrollSnap"; Flags: uninsdeletevalue
 [Run]
-Filename: "{app}\ScrollSnap.App.exe"; Description: "Launch ScrollSnap"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\ScrollSnap.App.exe"; Description: "Launch Scroll Snapper"; Flags: postinstall nowait skipifsilent

@@ -17,13 +17,13 @@ namespace ScrollSnap.App;
 public sealed partial class Program : Application
 {
 #if DEBUG
-    internal const string ProductName = "ScrollSnap Dev";
+    internal const string ProductName = "Scroll Snapper Dev";
     internal const string DataDirectoryName = "ScrollSnap-Dev";
     internal const string StartupValueName = "ScrollSnap Dev";
     internal const string DefaultShortcut = "Ctrl+Shift+D";
     internal const bool IsDevelopmentBuild = true;
 #else
-    internal const string ProductName = "ScrollSnap";
+    internal const string ProductName = "Scroll Snapper";
     internal const string DataDirectoryName = "ScrollSnap";
     internal const string StartupValueName = "ScrollSnap";
     internal const string DefaultShortcut = "Ctrl+Shift+S";
@@ -68,6 +68,7 @@ public sealed partial class Program : Application
         tray.ForceCreate();
         source.AddHook(Hook);
         LoadSettings();
+        Dispatcher.BeginInvoke(new Action(Settings));
         Dispatcher.BeginInvoke(new Action(() => _ = CheckForUpdates(false)));
     }
     nint Hook(nint h, int msg, nint w, nint l, ref bool handled)

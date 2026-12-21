@@ -1,3 +1,9 @@
+# 1.0.3 (2026-12-22)
+
+- Rebranded the desktop app and website as Scroll Snapper; launches with both a desktop window and tray icon.
+- Added manual update checks in About and a Vercel-backed authenticated release feed with clearer errors.
+- Removed redundant UI overlines and headings.
+
 # 1.0.2 (2026-12-22)
 
 - Version bump for the next automated release.

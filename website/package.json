@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "astro build",
+    "test:api": "node --test tests/updates.test.js",
     "dev": "astro dev",
     "build": "astro build"
   },

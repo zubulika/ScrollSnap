@@ -2,19 +2,19 @@
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/dm-sans'
 import './style.css'
-const {title,description="Capture scrolling Windows apps with one shortcut. Stitch, mark and export locally with ScrollSnap."}=Astro.props
+const {title,description="Capture scrolling Windows apps with one shortcut. Stitch, mark and export locally with Scroll Snapper."}=Astro.props
 const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/'
 ---
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width"/>
-<title>{title} · ScrollSnap</title>
-<meta name="description" content={description}/><meta property="og:title" content={title+' · ScrollSnap'}/>
+<title>{title} · Scroll Snapper</title>
+<meta name="description" content={description}/><meta property="og:title" content={title+' · Scroll Snapper'}/>
 <meta property="og:description" content={description}/><meta property="og:type" content="website"/>
 <meta property="og:image" content={new URL(base+'coast.svg',Astro.site)}/>
 <link rel="icon" href={base+'snap.svg'}/>
 </head><body>
-<header class="flex items-center justify-between"><a class="brand flex items-center gap-2" href={base}><img src={base+'snap.svg'} width="34" alt=""/>ScrollSnap</a>
+<header class="flex items-center justify-between"><a class="brand flex items-center gap-2" href={base}><img src={base+'snap.svg'} width="34" alt=""/>Scroll Snapper</a>
 <nav class="flex items-center gap-7"><a class="hidden md:block" href={base+'#features'}>Features</a><a class="hidden md:block" href={base+'#faq'}>FAQ</a><a class="hidden sm:block" href={base+'changelog/'}>Changelog</a><a class="small" href={base+'download/'}>Download<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a></nav></header>
 <main><slot/></main>
-<footer class="flex flex-wrap gap-6"><span class="mr-auto">© 2026 ScrollSnap</span><a href={base+'privacy/'}>Privacy</a><a href={base+'changelog/'}>Changelog</a><a class="external-link" href="https://github.com/zubulika/ScrollSnap">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+<footer class="flex flex-wrap gap-6"><span class="mr-auto">© 2026 Scroll Snapper</span><a href={base+'privacy/'}>Privacy</a><a href={base+'changelog/'}>Changelog</a><a class="external-link" href="https://github.com/zubulika/ScrollSnap">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
 </body></html>

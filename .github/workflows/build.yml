@@ -108,7 +108,7 @@ jobs:
           vpk download github --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" --token $env:GH_TOKEN --outputDir artifacts/velopack --channel win
           if ($LASTEXITCODE -ne 0) { throw 'Could not download the previous Velopack release' }
       - name: Package Velopack release
-        run: vpk pack --packId ScrollSnap --packVersion $env:SETUP_VERSION --packDir artifacts/publish --mainExe ScrollSnap.App.exe --packTitle ScrollSnap --icon app/ScrollSnap.App/snap.ico --outputDir artifacts/velopack --channel win --runtime win-x64
+        run: vpk pack --packId ScrollSnap --packVersion $env:SETUP_VERSION --packDir artifacts/publish --mainExe ScrollSnap.App.exe --packTitle "Scroll Snapper" --icon app/ScrollSnap.App/snap.ico --outputDir artifacts/velopack --channel win --runtime win-x64
       - name: Create GitHub release and checksum
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,7 +137,7 @@ jobs:
         run: |
           $assets=Get-ChildItem artifacts/velopack -File | ForEach-Object { $_.FullName }
           if (!$assets) { throw 'No Velopack release assets were produced' }
-          gh release create $env:GITHUB_REF_NAME $assets --verify-tag --generate-notes --title "ScrollSnap $env:SETUP_VERSION"
+          gh release create $env:GITHUB_REF_NAME $assets --verify-tag --generate-notes --title "Scroll Snapper $env:SETUP_VERSION"
   deploy:
     needs: release
     runs-on: ubuntu-latest

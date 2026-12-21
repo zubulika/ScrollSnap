@@ -43,7 +43,7 @@ public sealed partial class Program
             return;
         }
         settingsWindow = new SettingsWindow(options, StartsWithWindows(), SaveSettings, CaptureFromHome,
-            ProductName, Version, IsDevelopmentBuild);
+            () => _ = CheckForUpdates(true), ProductName, Version, IsDevelopmentBuild);
         settingsWindow.Closed += (_, _) => settingsWindow = null;
         settingsWindow.Show();
         settingsWindow.Activate();

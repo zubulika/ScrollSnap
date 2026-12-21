@@ -1,3 +1,4 @@
+using System.Net.Http;
 using System.Windows;
 using Serilog;
 using Velopack;
@@ -7,7 +8,7 @@ namespace ScrollSnap.App;
 
 public sealed partial class Program
 {
-    const string UpdateRepository = "https://github.com/zubulika/ScrollSnap";
+    const string UpdateFeedBaseUrl = "https://scroll-snap-gray.vercel.app/api/updates";
     int updateCheckRunning;
 
     async Task CheckForUpdates(bool showNoUpdate)
@@ -15,7 +16,7 @@ public sealed partial class Program
         if (Interlocked.Exchange(ref updateCheckRunning, 1) != 0) return;
         try
         {
-            var manager = new UpdateManager(new GithubSource(UpdateRepository, null, false));
+            var manager = new UpdateManager(new SimpleWebSource(UpdateFeedBaseUrl));
             if (!manager.IsInstalled)
             {
                 if (showNoUpdate) MessageBox.Show("Automatic updates are available after installing the current ScrollSnap release.", "ScrollSnap updates", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -38,7 +39,16 @@ public sealed partial class Program
         catch (Exception ex)
         {
             Log.Warning(ex, "Update check failed");
-            if (showNoUpdate) MessageBox.Show("Could not check for updates. Check your internet connection and try again.", "ScrollSnap updates", MessageBoxButton.OK, MessageBoxImage.Warning);
+            var cause = ex.GetBaseException();
+            var detail = cause switch
+            {
+                HttpRequestException { StatusCode: { } status } => $"The update service returned HTTP {(int)status} ({status}).",
+                OperationCanceledException => "The update request timed out. Check your connection and try again.",
+                _ => cause.Message
+            };
+            if (string.IsNullOrWhiteSpace(detail)) detail = "An unexpected error occurred.";
+            if (detail.Length > 300) detail = $"{detail[..300]}…";
+            if (showNoUpdate) MessageBox.Show($"Could not check for updates.\n\n{detail}", "ScrollSnap updates", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally { Volatile.Write(ref updateCheckRunning, 0); }
     }
