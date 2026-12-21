@@ -15,7 +15,16 @@ public sealed partial class Program
         src.Freeze();
         return src;
     }
-    async void Capture()
+    void Capture() => _ = CaptureAsync();
+
+    void CaptureFromHome()
+    {
+        if (busy) return;
+        settingsWindow?.Hide();
+        _ = CaptureAsync(true);
+    }
+
+    async Task CaptureAsync(bool returnToHome = false)
     {
         if (busy) return;
         busy = true;
@@ -49,6 +58,11 @@ public sealed partial class Program
         {
             if (overlay?.IsLoaded == true) overlay.Close();
             busy = false;
+            if (returnToHome && settingsWindow is { } window)
+            {
+                window.Show();
+                window.Activate();
+            }
         }
     }
 }

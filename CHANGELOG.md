@@ -1,3 +1,7 @@
+# 1.0.1 (2026-12-22)
+
+- Blue branding across the desktop app and website, with a refreshed icon and Lucide-style navigation and window controls.
+
 # 1.0.0 (2026-12-22)
 
 - Velopack release packaging, GitHub Actions CI/CD and delta-capable in-app updates.

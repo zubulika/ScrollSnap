@@ -1,4 +1,5 @@
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,11 +16,27 @@ namespace ScrollSnap.App;
 
 public sealed partial class Program : Application
 {
+#if DEBUG
+    internal const string ProductName = "ScrollSnap Dev";
+    internal const string DataDirectoryName = "ScrollSnap-Dev";
+    internal const string StartupValueName = "ScrollSnap Dev";
+    internal const string DefaultShortcut = "Ctrl+Shift+D";
+    internal const bool IsDevelopmentBuild = true;
+#else
+    internal const string ProductName = "ScrollSnap";
+    internal const string DataDirectoryName = "ScrollSnap";
+    internal const string StartupValueName = "ScrollSnap";
+    internal const string DefaultShortcut = "Ctrl+Shift+S";
+    internal const bool IsDevelopmentBuild = false;
+#endif
     [DllImport("user32")] static extern bool RegisterHotKey(nint hwnd, int id, uint mods, int vk);
     [DllImport("user32")] static extern bool UnregisterHotKey(nint hwnd, int id);
-    readonly HwndSource source = new(new HwndSourceParameters("ScrollSnap") { WindowStyle = 0 });
+    readonly HwndSource source = new(new HwndSourceParameters(ProductName) { WindowStyle = 0 });
     readonly TaskbarIcon tray = new();
-    static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ScrollSnap");
+    static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), DataDirectoryName);
+    static string Version => typeof(Program).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
+        ?? typeof(Program).Assembly.GetName().Version?.ToString(3)
+        ?? "1.0.0";
     [STAThread]
     public static void Main()
     {
@@ -44,7 +61,7 @@ public sealed partial class Program : Application
         Item("Check for updates", () => _ = CheckForUpdates(true));
         Item("Exit", Shutdown);
         tray.ContextMenu = menu;
-        tray.ToolTipText = "ScrollSnap";
+        tray.ToolTipText = ProductName;
         tray.IconSource = BitmapFrame.Create(new Uri("pack://application:,,,/snap.ico"));
         tray.LeftClickCommand = new RelayCommand(Settings);
         tray.DoubleClickCommand = new RelayCommand(Settings);

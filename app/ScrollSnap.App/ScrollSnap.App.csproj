@@ -1,4 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><ApplicationIcon>snap.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest><UseWPF>true</UseWPF></PropertyGroup><ItemGroup>
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><ApplicationIcon>snap.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest><UseWPF>true</UseWPF><Version>1.0.1</Version></PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)' == 'Debug'"><AssemblyName>ScrollSnap.Dev</AssemblyName><AssemblyTitle>ScrollSnap Dev</AssemblyTitle><Product>ScrollSnap Dev</Product></PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)' != 'Debug'"><AssemblyTitle>ScrollSnap</AssemblyTitle><Product>ScrollSnap</Product></PropertyGroup><ItemGroup>
 <PackageReference Include="PDFsharp" Version="6.2.4" />
 <Resource Include="snap.ico" /><ProjectReference Include="../ScrollSnap.Core/ScrollSnap.Core.csproj" /><Watch Include="**/*.xaml" />
 <PackageReference Include="H.NotifyIcon.Wpf" Version="2.1.3" />

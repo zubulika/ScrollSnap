@@ -18,7 +18,7 @@ sealed class CaptureOverlay : Window
     const uint NoActivate = 0x10;
     static readonly Color Ink = Color.FromRgb(17, 25, 32);
     static readonly Color Edge = Color.FromRgb(59, 76, 85);
-    static readonly Color Mint = Color.FromRgb(91, 220, 194);
+    static readonly Color Accent = Color.FromRgb(105, 151, 238);
     static readonly Color Text = Color.FromRgb(238, 244, 245);
     readonly CaptureSession session;
     readonly System.Windows.Rect target;
@@ -45,7 +45,7 @@ sealed class CaptureOverlay : Window
 
         AutomationProperties.SetName(this, "ScrollSnap capture controls");
         AutomationProperties.SetLiveSetting(status, AutomationLiveSetting.Polite);
-        var indicator = new Ellipse { Width = 7, Height = 7, Fill = new SolidColorBrush(Mint), Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
+        var indicator = new Ellipse { Width = 7, Height = 7, Fill = new SolidColorBrush(Accent), Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
         var readout = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(5, 0, 10, 0) };
         readout.Children.Add(indicator);
         readout.Children.Add(status);
@@ -119,7 +119,7 @@ sealed class CaptureOverlay : Window
         pressed.Setters.Add(new Setter(Border.BackgroundProperty, new SolidColorBrush(Color.FromRgb(26, 39, 45)), "Shell"));
         template.Triggers.Add(pressed);
         var focused = new Trigger { Property = Button.IsKeyboardFocusedProperty, Value = true };
-        focused.Setters.Add(new Setter(Border.BorderBrushProperty, new SolidColorBrush(Mint), "Shell"));
+        focused.Setters.Add(new Setter(Border.BorderBrushProperty, new SolidColorBrush(Accent), "Shell"));
         template.Triggers.Add(focused);
         var disabled = new Trigger { Property = Button.IsEnabledProperty, Value = false };
         disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.45, "Shell"));
@@ -132,8 +132,8 @@ sealed class CaptureOverlay : Window
         bool active = !session.IsFinished && !session.IsCancelled;
         automatic.IsEnabled = wheel.IsEnabled = active;
         finish.IsEnabled = cancel.IsEnabled = active;
-        automatic.BorderBrush = new SolidColorBrush(session.Automatic ? Mint : Edge);
-        wheel.BorderBrush = new SolidColorBrush(session.Automatic ? Edge : Mint);
+        automatic.BorderBrush = new SolidColorBrush(session.Automatic ? Accent : Edge);
+        wheel.BorderBrush = new SolidColorBrush(session.Automatic ? Edge : Accent);
         status.Text = session.IsCancelled ? "DISCARDING" : session.IsFinished ? "FINISHING" : session.Automatic ? "AUTO SCROLL" : "WHEEL TO SCROLL";
     }
 

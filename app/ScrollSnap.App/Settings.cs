@@ -10,7 +10,7 @@ public sealed partial class Program
     internal sealed record Options(string Shortcut, int Delay, string Folder, bool Copy, bool SoundEffects = true);
     static readonly string Config = Path.Combine(Home, "settings.json");
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    Options options = new("Ctrl+Shift+S", 180, Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), false);
+    Options options = new(DefaultShortcut, 180, Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), false);
     int active;
     SettingsWindow? settingsWindow;
     bool Bind(string text)
@@ -42,7 +42,8 @@ public sealed partial class Program
             open.Activate();
             return;
         }
-        settingsWindow = new SettingsWindow(options, StartsWithWindows(), SaveSettings);
+        settingsWindow = new SettingsWindow(options, StartsWithWindows(), SaveSettings, CaptureFromHome,
+            ProductName, Version, IsDevelopmentBuild);
         settingsWindow.Closed += (_, _) => settingsWindow = null;
         settingsWindow.Show();
         settingsWindow.Activate();
@@ -51,7 +52,7 @@ public sealed partial class Program
     bool StartsWithWindows()
     {
         using var run = Registry.CurrentUser.OpenSubKey(RunKey);
-        return run?.GetValue("ScrollSnap") is not null;
+        return run?.GetValue(StartupValueName) is not null;
     }
 
     string? SaveSettings(Options next, bool startWithWindows)
@@ -66,10 +67,10 @@ public sealed partial class Program
         {
             using var run = Registry.CurrentUser.CreateSubKey(RunKey)
                 ?? throw new InvalidOperationException("Could not open Windows startup settings.");
-            previousStartupValue = run.GetValue("ScrollSnap") as string;
+            previousStartupValue = run.GetValue(StartupValueName) as string;
             startupValueRead = true;
-            if (startWithWindows) run.SetValue("ScrollSnap", $"\"{Environment.ProcessPath}\"");
-            else run.DeleteValue("ScrollSnap", false);
+            if (startWithWindows) run.SetValue(StartupValueName, $"\"{Environment.ProcessPath}\"");
+            else run.DeleteValue(StartupValueName, false);
             File.WriteAllText(Config, JsonSerializer.Serialize(next));
             options = next;
             return null;
@@ -86,8 +87,8 @@ public sealed partial class Program
                 try
                 {
                     using var run = Registry.CurrentUser.CreateSubKey(RunKey);
-                    if (previousStartupValue is null) run?.DeleteValue("ScrollSnap", false);
-                    else run?.SetValue("ScrollSnap", previousStartupValue);
+                    if (previousStartupValue is null) run?.DeleteValue(StartupValueName, false);
+                    else run?.SetValue(StartupValueName, previousStartupValue);
                 }
                 catch (Exception rollbackError) { Serilog.Log.Warning(rollbackError, "Could not restore Windows startup preference"); }
             }

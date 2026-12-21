@@ -17,7 +17,7 @@ sealed class Selector : Window
     CV.Point start;
     readonly nint activeWindow = GetForegroundWindow();
     readonly Canvas canvas = new();
-    readonly Border box = new() { BorderBrush = new SolidColorBrush(Color.FromRgb(89, 222, 198)), BorderThickness = new Thickness(2), Background = new SolidColorBrush(Color.FromArgb(25, 89, 222, 198)), IsHitTestVisible = false };
+    readonly Border box = new() { BorderBrush = new SolidColorBrush(Color.FromRgb(105, 151, 238)), BorderThickness = new Thickness(2), Background = new SolidColorBrush(Color.FromArgb(25, 105, 151, 238)), IsHitTestVisible = false };
     readonly TextBlock hint = new() { Foreground = Brushes.White, FontSize = 13, Text = "Drag a region  ·  Click a window  ·  Esc to cancel" };
     IReadOnlyList<System.Windows.Rect> targets = [];
     public CV.Rect Area;

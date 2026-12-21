@@ -12,7 +12,7 @@ import Layout from '../Layout.astro'
 <div class="paper"><div class="flex justify-between"><b>Fieldnotes.</b><span>JOURNAL　 /　 08</span></div>
 <h3>Along the coast</h3><img alt="Illustrated sunset over a mountain inlet" src="./coast.svg"/>
 <h4>The northern route</h4><div class="lines"></div><img alt="" class="lower" src="./coast.svg"/></div>
-<div class="selection"><i></i><i></i><i></i><i></i><span>↓　Capturing</span></div>
+<div class="selection"><i></i><i></i><i></i><i></i><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg> Capturing</span></div>
 </figure></section>
 <section id="features"><p class="label">HOW IT WORKS</p><h2>From window to file</h2>
 <div class="grid md:grid-cols-3 gap-10">{[['01','Choose a region','Press Ctrl + Shift + S. Click a window or drag around the part you want.'],['02','Let it scroll','ScrollSnap matches overlapping frames as the page moves. Press Esc to stop early.'],['03','Finish the capture','Crop the image, mark a detail or copy it. Save as PNG, JPEG or a multi-page PDF.']].map(([n,t,d])=><div><em>{n}</em><h3>{t}</h3><p>{d}</p></div>)}</div></section>

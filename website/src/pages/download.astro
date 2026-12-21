@@ -13,6 +13,6 @@ if(!hash && !import.meta.env.DEV){
 }
 ---
 <Layout title="Download for Windows"><article><p class="label">WINDOWS X64</p><h1>Get ScrollSnap</h1><p>Windows 10 version 1903 or later, or Windows 11. Installs for your account without administrator access.</p>
-<a class="cta" href={url}>{url.endsWith('.exe')?'Download installer ↓':'Check GitHub releases ↗'}</a>
+<a class="cta" href={url}>{url.endsWith('.exe')?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>:<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>}{url.endsWith('.exe')?'Download installer':'Check GitHub releases'}</a>
 <h3>SHA256</h3><p><code>{hash || 'See the release assets for the checksum when available.'}</code></p>
 <p>After installation, find the blue icon in your tray and press Ctrl + Shift + S.</p></article></Layout>

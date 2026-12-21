@@ -1,23 +1,42 @@
 <Window x:Class="ScrollSnap.App.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ScrollSnap — Settings"
-        Width="720" Height="720" MinWidth="660" MinHeight="640"
-        WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
-        Background="#F3F7F5" Foreground="#182923" FontFamily="Segoe UI"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="ScrollSnap" Width="1080" Height="760" MinWidth="820" MinHeight="620"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        StateChanged="Window_StateChanged"
+        Background="#F4F7FC" Foreground="#17243A" FontFamily="Segoe UI"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
         TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="6" GlassFrameThickness="0"
+                            CornerRadius="12" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
     <Window.Resources>
-        <SolidColorBrush x:Key="InkBrush" Color="#182923" />
-        <SolidColorBrush x:Key="MutedBrush" Color="#63736D" />
-        <SolidColorBrush x:Key="AccentBrush" Color="#087B68" />
-        <SolidColorBrush x:Key="AccentHoverBrush" Color="#066B5B" />
+        <SolidColorBrush x:Key="InkBrush" Color="#17243A" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#596A80" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#2458C6" />
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#1D469F" />
+        <SolidColorBrush x:Key="NavigationSelectedBrush" Color="#E5EDFA" />
+        <SolidColorBrush x:Key="NavigationSelectedForegroundBrush" Color="#1D469F" />
+        <SolidColorBrush x:Key="NavigationDefaultForegroundBrush" Color="#596A80" />
+
+        <Geometry x:Key="LucideScanText">M3 7V5a2 2 0 0 1 2-2h2 M17 3h2a2 2 0 0 1 2 2v2 M21 17v2a2 2 0 0 1-2 2h-2 M7 21H5a2 2 0 0 1-2-2v-2 M7 8h10 M7 12h10 M7 16h10</Geometry>
+        <Geometry x:Key="LucideHouse">M3 10.5 12 3l9 7.5 M5 9v12h14V9 M9 21v-6h6v6</Geometry>
+        <Geometry x:Key="LucideSlidersVertical">M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M2 14h4 M10 8h4 M18 16h4</Geometry>
+        <Geometry x:Key="LucideCircleHelp">M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0</Geometry>
+        <Geometry x:Key="LucideMinus">M5 12h14</Geometry>
+        <Geometry x:Key="LucideMaximize">M3 3h18v18H3z</Geometry>
+        <Geometry x:Key="LucideRestore">M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3 M5 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z</Geometry>
+        <Geometry x:Key="LucideClose">M18 6 6 18 M6 6l12 12</Geometry>
+        <Geometry x:Key="LucideArrowRight">M5 12h14 M12 5l7 7-7 7</Geometry>
+        <Geometry x:Key="LucideScan">M3 7V5a2 2 0 0 1 2-2h2 M17 3h2a2 2 0 0 1 2 2v2 M21 17v2a2 2 0 0 1-2 2h-2 M7 21H5a2 2 0 0 1-2-2v-2</Geometry>
 
         <Style x:Key="FieldInputStyle" TargetType="TextBox">
             <Setter Property="MinHeight" Value="42" />
             <Setter Property="Padding" Value="12,8" />
-            <Setter Property="Background" Value="#F8FAF9" />
-            <Setter Property="BorderBrush" Value="#D8E2DE" />
+            <Setter Property="Background" Value="#F8FAFD" />
+            <Setter Property="BorderBrush" Value="#D8E1ED" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
             <Setter Property="FontSize" Value="14" />
@@ -71,7 +90,7 @@
                                 <Setter TargetName="ButtonChrome" Property="Opacity" Value="0.86" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="#70BCAF" />
+                                <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="#86A6E5" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="ButtonChrome" Property="Opacity" Value="0.5" />
@@ -85,7 +104,7 @@
         <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
             <Setter Property="Background" Value="#FFFFFF" />
             <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
-            <Setter Property="BorderBrush" Value="#D8E2DE" />
+            <Setter Property="BorderBrush" Value="#D8E1ED" />
         </Style>
 
         <Style x:Key="PreferenceToggleStyle" TargetType="CheckBox">
@@ -103,7 +122,7 @@
                                 </Grid.ColumnDefinitions>
                                 <ContentPresenter Grid.Column="0" VerticalAlignment="Center" RecognizesAccessKey="True" />
                                 <Grid Grid.Column="1" Width="42" Height="24" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                    <Border x:Name="SwitchTrack" Background="#DDE6E2" BorderBrush="#CFDAD5"
+                                    <Border x:Name="SwitchTrack" Background="#E6EBF2" BorderBrush="#CDD6E3"
                                             BorderThickness="1" CornerRadius="12" />
                                     <Ellipse x:Name="SwitchThumb" Width="16" Height="16" Fill="#FFFFFF"
                                              Margin="4,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" />
@@ -112,7 +131,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="RowChrome" Property="Background" Value="#F6FAF8" />
+                                <Setter TargetName="RowChrome" Property="Background" Value="#F3F6FB" />
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="SwitchTrack" Property="Background" Value="{StaticResource AccentBrush}" />
@@ -121,7 +140,7 @@
                                 <Setter TargetName="SwitchThumb" Property="Margin" Value="0,0,4,0" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="RowChrome" Property="BorderBrush" Value="#70BCAF" />
+                                <Setter TargetName="RowChrome" Property="BorderBrush" Value="#86A6E5" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="RowChrome" Property="Opacity" Value="0.55" />
@@ -131,152 +150,457 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <Style x:Key="NavigationButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource NavigationDefaultForegroundBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="12,11" />
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="NavigationChrome" Background="{TemplateBinding Background}"
+                                BorderBrush="Transparent" BorderThickness="1" CornerRadius="10">
+                            <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavigationChrome" Property="Background" Value="#E9EFF9" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="NavigationChrome" Property="Opacity" Value="0.82" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="NavigationChrome" Property="BorderBrush" Value="#86A6E5" />
+                                <Setter TargetName="NavigationChrome" Property="BorderThickness" Value="1" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="WindowControlButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#34445C" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ControlChrome" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ControlChrome" Property="Opacity" Value="0.76" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E9EFF9" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CloseWindowButtonStyle" TargetType="Button" BasedOn="{StaticResource WindowControlButtonStyle}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C9433A" />
+                    <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
-    <Grid Margin="30,24,30,20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="16" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="16" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+    <Border BorderBrush="#D8E1ED" BorderThickness="1" CornerRadius="12" Background="#F4F7FC">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel>
-                <TextBlock Text="SCROLLSNAP  /  PREFERENCES" FontSize="11" FontWeight="Bold"
-                           Foreground="{StaticResource AccentBrush}" />
-                <TextBlock Text="Capture settings" FontSize="28" FontWeight="SemiBold"
-                           Margin="0,5,0,3" Foreground="{StaticResource InkBrush}" />
-                <TextBlock Text="Set up scrolling, shortcuts, and where your captures go."
-                           FontSize="13" Foreground="{StaticResource MutedBrush}" />
-            </StackPanel>
-            <Border Grid.Column="1" Background="#E4F2ED" CornerRadius="12" Padding="11,7"
-                    VerticalAlignment="Top" Margin="14,4,0,0">
-                <TextBlock Text="YOUR WORKFLOW" FontSize="10" FontWeight="Bold"
-                           Foreground="{StaticResource AccentBrush}" />
-            </Border>
-        </Grid>
-
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                      Padding="0,2,7,2" Focusable="False">
-            <StackPanel>
-                <Border Background="#FFFFFF" BorderBrush="#E1E9E5" BorderThickness="1"
-                        CornerRadius="15" Padding="20" Margin="0,0,0,13">
-                    <StackPanel>
-                        <TextBlock Text="Capture" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
-                        <TextBlock Text="Choose how capture starts and how quickly the page moves."
-                                   FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,13" />
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="13" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="230" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Grid.Row="0" VerticalAlignment="Center" Margin="0,0,16,0">
-                                <TextBlock x:Name="ShortcutLabel" Text="Capture shortcut" FontSize="13" FontWeight="SemiBold" />
-                                <TextBlock Text="Example: Ctrl+Shift+S" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" />
-                            </StackPanel>
-                            <TextBox x:Name="ShortcutInput" Grid.Row="0" Grid.Column="1" Style="{StaticResource FieldInputStyle}"
-                                     AutomationProperties.LabeledBy="{Binding ElementName=ShortcutLabel}" />
-                            <StackPanel Grid.Row="2" VerticalAlignment="Center" Margin="0,0,16,0">
-                                <TextBlock x:Name="DelayLabel" Text="Scroll step delay" FontSize="13" FontWeight="SemiBold" />
-                                <TextBlock Text="Lower values move faster (60–2000 ms)." FontSize="11"
-                                           Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" />
-                            </StackPanel>
-                            <DockPanel Grid.Row="2" Grid.Column="1" LastChildFill="False" VerticalAlignment="Center">
-                                <TextBox x:Name="DelayInput" Width="105" Style="{StaticResource FieldInputStyle}"
-                                         AutomationProperties.LabeledBy="{Binding ElementName=DelayLabel}" />
-                                <TextBlock Text="ms" FontSize="12" Foreground="{StaticResource MutedBrush}"
-                                           VerticalAlignment="Center" Margin="10,0,0,0" />
-                            </DockPanel>
-                        </Grid>
+            <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E1E8F0" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center">
+                        <Border Width="24" Height="24" Background="{StaticResource AccentBrush}" CornerRadius="7">
+                            <Path Data="{StaticResource LucideScanText}" Fill="Transparent" Stroke="#FFFFFF"
+                                  StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" Margin="5" />
+                        </Border>
+                        <TextBlock x:Name="BrandText" Text="ScrollSnap" Margin="9,0,0,0" VerticalAlignment="Center"
+                                   FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
                     </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button Style="{StaticResource WindowControlButtonStyle}" Click="Minimize_Click"
+                                AutomationProperties.Name="Minimize window">
+                            <Path Data="{StaticResource LucideMinus}" Width="14" Height="14" Stretch="Uniform"
+                                  Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                  StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Button>
+                        <Button x:Name="MaximizeButton" Style="{StaticResource WindowControlButtonStyle}"
+                                Click="Maximize_Click" AutomationProperties.Name="Maximize or restore window">
+                            <Path x:Name="MaximizeIcon" Data="{StaticResource LucideMaximize}" Width="13" Height="13" Stretch="Uniform"
+                                  Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                  StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                        </Button>
+                        <Button Style="{StaticResource CloseWindowButtonStyle}" Click="Close_Click"
+                                AutomationProperties.Name="Close window">
+                            <Path Data="{StaticResource LucideClose}" Width="14" Height="14" Stretch="Uniform"
+                                  Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                  StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="218" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="#EEF2F8" BorderBrush="#D8E1ED" BorderThickness="0,0,1,0">
+                    <Grid Margin="17,25,17,18">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0">
+                            <TextBlock Text="YOUR WORKSPACE" FontSize="10" FontWeight="Bold"
+                                       Foreground="#64748B" Margin="10,0,0,10" />
+                            <Button x:Name="HomeNavButton" Style="{StaticResource NavigationButtonStyle}"
+                                    Click="HomeNav_Click"
+                                    AutomationProperties.Name="Home">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource LucideHouse}" Width="19" Height="19" Stretch="Uniform"
+                                          Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                          StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          StrokeLineJoin="Round" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Home" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="SettingsNavButton" Style="{StaticResource NavigationButtonStyle}"
+                                    Click="SettingsNav_Click" AutomationProperties.Name="Settings">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource LucideSlidersVertical}" Width="19" Height="19" Stretch="Uniform"
+                                          Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                          StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          StrokeLineJoin="Round" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Settings" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="AboutNavButton" Style="{StaticResource NavigationButtonStyle}"
+                                    Click="AboutNav_Click" AutomationProperties.Name="About ScrollSnap">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource LucideCircleHelp}" Width="19" Height="19" Stretch="Uniform"
+                                          Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                          StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          StrokeLineJoin="Round" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="About" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <Button Grid.Row="2" Style="{StaticResource PrimaryButtonStyle}"
+                                Padding="13,12" HorizontalContentAlignment="Left" Click="StartCapture_Click"
+                                AutomationProperties.Name="Start a scrolling capture">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource LucideScan}" Width="17" Height="17" Stretch="Uniform"
+                                      Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                      StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" Margin="0,0,9,0" />
+                                <TextBlock Text="Start a capture" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <StackPanel Grid.Row="3" Margin="10,22,10,2">
+                            <TextBlock x:Name="DevelopmentBadge" Text="DEVELOPMENT BUILD" FontSize="9" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" Visibility="Collapsed" />
+                            <TextBlock x:Name="FooterVersionText" Text="Version 1.0.0" FontSize="11"
+                                       Foreground="#65748B" Margin="0,5,0,0" />
+                        </StackPanel>
+                    </Grid>
                 </Border>
 
-                <Border Background="#FFFFFF" BorderBrush="#E1E9E5" BorderThickness="1"
-                        CornerRadius="15" Padding="20" Margin="0,0,0,13">
-                    <StackPanel>
-                        <TextBlock Text="Save &amp; share" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
-                        <TextBlock Text="Pick a home for completed captures and choose whether to copy them."
-                                   FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,13" />
-                        <TextBlock x:Name="FolderLabel" Text="Save folder" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6" />
-                        <Grid>
+                <Grid Grid.Column="1" Background="#F4F7FC">
+                    <ScrollViewer x:Name="HomePage" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Grid Margin="38,31,38,34">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="20" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="20" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0">
+                                <TextBlock Text="SCROLLING CAPTURE, MADE SIMPLE" FontSize="10" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentBrush}" />
+                                <TextBlock Text="Capture the whole page." FontSize="31" FontWeight="SemiBold"
+                                           Margin="0,8,0,4" Foreground="{StaticResource InkBrush}" />
+                                <TextBlock Text="Turn long pages into one image you can review, copy, or export."
+                                           FontSize="13" Foreground="{StaticResource MutedBrush}" />
+                            </StackPanel>
+
+                            <Border Grid.Row="2" Background="#173B79" CornerRadius="20" Padding="27">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="30" />
+                                        <ColumnDefinition Width="220" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="READY WHEN YOU ARE" FontSize="10" FontWeight="Bold"
+                                                   Foreground="#B8D0FA" />
+                                        <TextBlock Text="One clean, continuous capture." FontSize="22" FontWeight="SemiBold"
+                                                   Margin="0,10,0,5" Foreground="#FFFFFF" TextWrapping="Wrap" />
+                                        <TextBlock Text="Select a page area, let ScrollSnap follow it, then finish when you have everything."
+                                                   FontSize="12" LineHeight="19" Foreground="#D9E4F6" TextWrapping="Wrap" MaxWidth="430" />
+                                        <Button Style="{StaticResource PrimaryButtonStyle}"
+                                                HorizontalAlignment="Left" Margin="0,18,0,0" Padding="18,11"
+                                                Click="StartCapture_Click" AutomationProperties.Name="Start a scrolling capture">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Start a capture" VerticalAlignment="Center" Margin="0,0,9,0" />
+                                                <Path Data="{StaticResource LucideArrowRight}" Width="16" Height="16" Stretch="Uniform"
+                                                      Fill="Transparent" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                                      StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                      StrokeLineJoin="Round" />
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Background="#E5EDFA" CornerRadius="17" Padding="20"
+                                            VerticalAlignment="Center" Height="176">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="11" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="11" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Ellipse Width="7" Height="7" Fill="#2458C6" Margin="0,0,7,0" />
+                                                <TextBlock Text="FULL PAGE" FontSize="9" FontWeight="Bold" Foreground="#365A9D" />
+                                            </StackPanel>
+                                            <Border Grid.Row="2" Background="#FBFCFE" CornerRadius="9" Padding="13,11">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <Border Width="84" Height="6" Background="#6E95DE" CornerRadius="3" HorizontalAlignment="Left" />
+                                                    <Border Width="148" Height="5" Background="#D9E3F3" CornerRadius="3" HorizontalAlignment="Left" Margin="0,9,0,0" />
+                                                    <Border Width="128" Height="5" Background="#D9E3F3" CornerRadius="3" HorizontalAlignment="Left" Margin="0,6,0,0" />
+                                                    <Border Width="156" Height="5" Background="#D9E3F3" CornerRadius="3" HorizontalAlignment="Left" Margin="0,6,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                            <TextBlock Grid.Row="4" Text="Select   ·   Scroll   ·   Review" FontSize="10"
+                                                       Foreground="#52698D" HorizontalAlignment="Center" />
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="15" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Background="#FFFFFF" BorderBrush="#E1E8F0" BorderThickness="1"
+                                        CornerRadius="15" Padding="20">
+                                    <StackPanel>
+                                        <TextBlock Text="A simple rhythm" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+                                        <TextBlock Text="01   Select the area   ·   02   Scroll   ·   03   Review"
+                                                   FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,9,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#E1E8F0" BorderThickness="1"
+                                        CornerRadius="15" Padding="20">
+                                    <StackPanel>
+                                        <TextBlock Text="Your shortcut" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+                                        <TextBlock x:Name="ShortcutHint" Text="Ctrl+Shift+S" FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource AccentBrush}" Margin="0,8,0,0" />
+                                        <TextBlock Text="Change it any time in Settings." FontSize="11"
+                                                   Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </ScrollViewer>
+
+                    <Grid x:Name="SettingsPage" Visibility="Collapsed" Margin="38,28,38,24">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="15" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="14" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0">
+                            <TextBlock Text="MAKE IT YOURS" FontSize="10" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" />
+                            <TextBlock Text="Settings" FontSize="28" FontWeight="SemiBold" Margin="0,5,0,3"
+                                       Foreground="{StaticResource InkBrush}" />
+                            <TextBlock Text="Tune scrolling, shortcuts, and where your captures go."
+                                       FontSize="13" Foreground="{StaticResource MutedBrush}" />
+                        </StackPanel>
+                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                      Padding="0,1,7,2" Focusable="False">
+                            <StackPanel>
+                                <Border Background="#FFFFFF" BorderBrush="#E1E8F0" BorderThickness="1"
+                                        CornerRadius="15" Padding="20" Margin="0,0,0,13">
+                                    <StackPanel>
+                                        <TextBlock Text="Capture" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+                                        <TextBlock Text="Choose how capture starts and how quickly the page moves."
+                                                   FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,13" />
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="13" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="230" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Row="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                                                <TextBlock x:Name="ShortcutLabel" Text="Capture shortcut" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBlock x:Name="ShortcutExample" Text="Default: Ctrl+Shift+S" FontSize="11"
+                                                           Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                            <TextBox x:Name="ShortcutInput" Grid.Row="0" Grid.Column="1" Style="{StaticResource FieldInputStyle}"
+                                                     AutomationProperties.LabeledBy="{Binding ElementName=ShortcutLabel}" />
+                                            <StackPanel Grid.Row="2" VerticalAlignment="Center" Margin="0,0,16,0">
+                                                <TextBlock x:Name="DelayLabel" Text="Scroll step delay" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBlock Text="Lower values move faster (60–2000 ms)." FontSize="11"
+                                                           Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" />
+                                            </StackPanel>
+                                            <DockPanel Grid.Row="2" Grid.Column="1" LastChildFill="False" VerticalAlignment="Center">
+                                                <TextBox x:Name="DelayInput" Width="105" Style="{StaticResource FieldInputStyle}"
+                                                         AutomationProperties.LabeledBy="{Binding ElementName=DelayLabel}" />
+                                                <TextBlock Text="ms" FontSize="12" Foreground="{StaticResource MutedBrush}"
+                                                           VerticalAlignment="Center" Margin="10,0,0,0" />
+                                            </DockPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#FFFFFF" BorderBrush="#E1E8F0" BorderThickness="1"
+                                        CornerRadius="15" Padding="20" Margin="0,0,0,13">
+                                    <StackPanel>
+                                        <TextBlock Text="Save &amp; share" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+                                        <TextBlock Text="Pick a home for completed captures and choose whether to copy them."
+                                                   FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,13" />
+                                        <TextBlock x:Name="FolderLabel" Text="Save folder" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="10" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="FolderInput" Grid.Column="0" Style="{StaticResource FieldInputStyle}"
+                                                     AutomationProperties.LabeledBy="{Binding ElementName=FolderLabel}" />
+                                            <Button Grid.Column="2" Content="Choose folder" Style="{StaticResource SecondaryButtonStyle}"
+                                                    Click="ChooseFolder_Click" AutomationProperties.Name="Choose capture save folder" />
+                                        </Grid>
+                                        <CheckBox x:Name="CopyToggle" Style="{StaticResource PreferenceToggleStyle}"
+                                                  AutomationProperties.Name="Copy captures to clipboard" Margin="-12,9,-12,-9">
+                                            <CheckBox.Content>
+                                                <StackPanel>
+                                                    <TextBlock Text="Copy to clipboard" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+                                                    <TextBlock Text="Place each finished capture on the clipboard too." FontSize="11"
+                                                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+                                                </StackPanel>
+                                            </CheckBox.Content>
+                                        </CheckBox>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#FFFFFF" BorderBrush="#E1E8F0" BorderThickness="1"
+                                        CornerRadius="15" Padding="20">
+                                    <StackPanel>
+                                        <TextBlock Text="Preferences" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+                                        <TextBlock Text="Choose the small details that fit your setup."
+                                                   FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,7" />
+                                        <CheckBox x:Name="SoundToggle" Style="{StaticResource PreferenceToggleStyle}"
+                                                  AutomationProperties.Name="Capture sound effects" Margin="-12,0,-12,0">
+                                            <CheckBox.Content>
+                                                <StackPanel>
+                                                    <TextBlock Text="Capture sounds" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+                                                    <TextBlock Text="Play a subtle cue when a capture starts or finishes." FontSize="11"
+                                                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+                                                </StackPanel>
+                                            </CheckBox.Content>
+                                        </CheckBox>
+                                        <CheckBox x:Name="StartupToggle" Style="{StaticResource PreferenceToggleStyle}"
+                                                  AutomationProperties.Name="Start ScrollSnap with Windows" Margin="-12,0,-12,0">
+                                            <CheckBox.Content>
+                                                <StackPanel>
+                                                    <TextBlock Text="Start with Windows" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+                                                    <TextBlock Text="Keep ScrollSnap ready in the system tray." FontSize="11"
+                                                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+                                                </StackPanel>
+                                            </CheckBox.Content>
+                                        </CheckBox>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                        <Grid Grid.Row="4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="10" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBox x:Name="FolderInput" Grid.Column="0" Style="{StaticResource FieldInputStyle}"
-                                     AutomationProperties.LabeledBy="{Binding ElementName=FolderLabel}" />
-                            <Button Grid.Column="2" Content="Choose folder" Style="{StaticResource SecondaryButtonStyle}"
-                                    Click="ChooseFolder_Click" AutomationProperties.Name="Choose capture save folder" />
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock x:Name="ErrorText" FontSize="12" Foreground="#B43C35" TextWrapping="Wrap"
+                                           AutomationProperties.LiveSetting="Assertive" />
+                                <TextBlock x:Name="SavedText" FontSize="12" Foreground="{StaticResource AccentBrush}"
+                                           AutomationProperties.LiveSetting="Polite" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="Back" Style="{StaticResource SecondaryButtonStyle}"
+                                    IsCancel="True" Click="Cancel_Click" />
+                            <Button Grid.Column="3" Content="Save changes" Style="{StaticResource PrimaryButtonStyle}"
+                                    IsDefault="True" Click="Save_Click" />
                         </Grid>
-                        <CheckBox x:Name="CopyToggle" Style="{StaticResource PreferenceToggleStyle}"
-                                  AutomationProperties.Name="Copy captures to clipboard" Margin="-12,9,-12,-9">
-                            <CheckBox.Content>
-                                <StackPanel>
-                                    <TextBlock Text="Copy to clipboard" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
-                                    <TextBlock Text="Place each finished capture on the clipboard too." FontSize="11"
-                                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                    </StackPanel>
-                </Border>
+                    </Grid>
 
-                <Border Background="#FFFFFF" BorderBrush="#E1E9E5" BorderThickness="1"
-                        CornerRadius="15" Padding="20">
-                    <StackPanel>
-                        <TextBlock Text="Personal touches" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
-                        <TextBlock Text="Choose the small details that fit your setup."
-                                   FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,7" />
-                        <CheckBox x:Name="SoundToggle" Style="{StaticResource PreferenceToggleStyle}"
-                                  AutomationProperties.Name="Capture sound effects" Margin="-12,0,-12,0">
-                            <CheckBox.Content>
+                    <ScrollViewer x:Name="AboutPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="42,38,42,38" MaxWidth="700" HorizontalAlignment="Left">
+                            <TextBlock Text="ABOUT" FontSize="10" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" />
+                            <TextBlock Text="ScrollSnap" FontSize="31" FontWeight="SemiBold" Margin="0,8,0,4"
+                                       Foreground="{StaticResource InkBrush}" />
+                            <TextBlock Text="A calmer way to capture long pages on Windows. Select a region, scroll through it, and save one continuous image."
+                                       FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" MaxWidth="560" />
+                            <Border Background="#FFFFFF" BorderBrush="#E1E8F0" BorderThickness="1"
+                                    CornerRadius="16" Padding="22" Margin="0,25,0,0">
                                 <StackPanel>
-                                    <TextBlock Text="Capture sounds" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
-                                    <TextBlock Text="Play a subtle cue when a capture starts or finishes." FontSize="11"
-                                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+                                    <TextBlock Text="Application version" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" />
+                                    <TextBlock x:Name="VersionText" Text="1.0.0" FontSize="24" FontWeight="SemiBold"
+                                               Foreground="{StaticResource InkBrush}" Margin="0,5,0,0" />
+                                    <TextBlock x:Name="AboutProductText" Text="ScrollSnap" FontSize="12"
+                                               Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0" />
+                                    <TextBlock x:Name="AboutDevelopmentText" Text="This development build keeps its settings, tray startup entry, and shortcut separate from the installed release."
+                                               FontSize="12" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap"
+                                               Margin="0,16,0,0" Visibility="Collapsed" />
                                 </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        <CheckBox x:Name="StartupToggle" Style="{StaticResource PreferenceToggleStyle}"
-                                  AutomationProperties.Name="Start ScrollSnap with Windows" Margin="-12,0,-12,0">
-                            <CheckBox.Content>
-                                <StackPanel>
-                                    <TextBlock Text="Start with Windows" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
-                                    <TextBlock Text="Keep ScrollSnap ready in the system tray." FontSize="11"
-                                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
-                                </StackPanel>
-                            </CheckBox.Content>
-                        </CheckBox>
-                    </StackPanel>
-                </Border>
-            </StackPanel>
-        </ScrollViewer>
-
-        <Grid Grid.Row="4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="10" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBlock x:Name="ErrorText" Grid.Column="0" VerticalAlignment="Center" FontSize="12"
-                       Foreground="#B43C35" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
-            <Button Grid.Column="1" Content="Cancel" Style="{StaticResource SecondaryButtonStyle}"
-                    IsCancel="True" Click="Cancel_Click" />
-            <Button Grid.Column="3" Content="Save changes" Style="{StaticResource PrimaryButtonStyle}"
-                    IsDefault="True" Click="Save_Click" />
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
         </Grid>
-    </Grid>
+    </Border>
 </Window>
