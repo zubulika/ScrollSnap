@@ -1,10 +1,10 @@
 param([ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version='0.1.0')
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/.."
-dotnet publish app/ScrollSnap.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$Version -p:DebugType=None -o artifacts/publish
+dotnet publish app/ScrollSnap.App -c Release -r win-x64 --self-contained true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$Version -p:DebugType=None -o artifacts/publish
 if($LASTEXITCODE){throw 'Publish failed'}
-$iscc="${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe"
-if(!(Test-Path $iscc)){$iscc=(Get-Command ISCC.exe).Source}
-& $iscc /Qp "/DVersion=$Version" installer/ScrollSnap.iss
-if($LASTEXITCODE){throw 'Installer failed'}
-Get-FileHash "artifacts/ScrollSnap-Setup-$Version.exe"
+$vpk=Get-Command vpk -ErrorAction SilentlyContinue
+if(!$vpk){throw 'Install the pinned Velopack CLI first: dotnet tool install --global vpk --version 1.2.161'}
+vpk pack --packId ScrollSnap --packVersion $Version --packDir artifacts/publish --mainExe ScrollSnap.App.exe --packTitle ScrollSnap --icon app/ScrollSnap.App/snap.ico --outputDir artifacts/velopack --channel win --runtime win-x64
+if($LASTEXITCODE){throw 'Velopack packaging failed'}
+Get-FileHash "artifacts/velopack/ScrollSnap-win-Setup.exe" -Algorithm SHA256

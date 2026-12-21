@@ -2,6 +2,7 @@ name: ScrollSnap
 on:
   pull_request:
   push:
+    branches: [main]
     tags: ['v*']
 permissions:
   contents: read
@@ -13,18 +14,61 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: dotnet build app -c Release
-      - run: dotnet test app -c Release --no-build
+      - run: dotnet restore app/ScrollSnap.sln
+      - run: dotnet build app/ScrollSnap.sln -c Release --no-restore
+      - run: dotnet test app/ScrollSnap.sln -c Release --no-build --no-restore
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.23.0
       - run: npm ci
         working-directory: website
       - run: npm run build
         working-directory: website
+  dependency-audit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Audit NuGet dependencies
+        shell: pwsh
+        run: |
+          dotnet restore app/ScrollSnap.sln
+          if ($LASTEXITCODE -ne 0) { throw 'NuGet restore failed' }
+          $report = dotnet list app/ScrollSnap.sln package --vulnerable --include-transitive
+          if ($LASTEXITCODE -ne 0) { throw 'NuGet vulnerability audit failed' }
+          $report
+          if ($report -match '(?m)^\s*>\s+\S+') { throw 'NuGet vulnerabilities found; refusing to release' }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.23.0
+      - run: npm ci
+        working-directory: website
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
+        working-directory: website
+  codeql:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: windows-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: csharp, javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/autobuild@v3
+      - uses: github/codeql-action/analyze@v3
   release:
-    needs: verify
-    if: github.event_name == 'push'
+    needs: [verify, dependency-audit, codeql]
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: windows-latest
     permissions:
       contents: write
@@ -33,18 +77,52 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+      - name: Publish Windows application
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -notmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw 'Release tags must use vX.Y.Z format' }
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          dotnet publish app/ScrollSnap.App -c Release -r win-x64 --self-contained true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$version -p:DebugType=None -o artifacts/publish
+          if ($LASTEXITCODE -ne 0) { throw 'Publish failed' }
+          "SETUP_VERSION=$version" >> $env:GITHUB_ENV
+      - name: Install Velopack CLI
+        run: dotnet tool install --global vpk --version 1.2.161
+      - name: Download previous Velopack release for delta generation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $releasesJson = gh release list --repo $env:GITHUB_REPOSITORY --limit 100 --json tagName,isDraft,isPrerelease
+          if ($LASTEXITCODE -ne 0) { throw 'Could not inspect previous GitHub releases' }
+          $previous = $releasesJson | ConvertFrom-Json | Where-Object { !$_.isDraft -and !$_.isPrerelease } | Select-Object -First 1
+          if (!$previous) {
+            Write-Host 'No previous stable release; packaging a full Velopack release.'
+            exit 0
+          }
+          $assetNames = @(gh release view $previous.tagName --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets[].name')
+          if ($LASTEXITCODE -ne 0) { throw 'Could not inspect assets in the previous release' }
+          if ($assetNames -notcontains 'releases.win.json') {
+            Write-Host 'The previous release is not a Velopack release; packaging a full Velopack release.'
+            exit 0
+          }
+          vpk download github --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" --token $env:GH_TOKEN --outputDir artifacts/velopack --channel win
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download the previous Velopack release' }
+      - name: Package Velopack release
+        run: vpk pack --packId ScrollSnap --packVersion $env:SETUP_VERSION --packDir artifacts/publish --mainExe ScrollSnap.App.exe --packTitle ScrollSnap --icon app/ScrollSnap.App/snap.ico --outputDir artifacts/velopack --channel win --runtime win-x64
+      - name: Create GitHub release and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $file='artifacts/velopack/ScrollSnap-win-Setup.exe'
+          if (!(Test-Path $file)) { throw 'Velopack setup was not created' }
+          if (!(Test-Path 'artifacts/velopack/releases.win.json')) { throw 'Velopack update feed was not created' }
+          if (!(Test-Path "artifacts/velopack/ScrollSnap-$env:SETUP_VERSION-full.nupkg")) { throw 'Current full Velopack package was not created' }
+          $hash=(Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  ScrollSnap-win-Setup.exe" | Set-Content "$file.sha256" -Encoding ascii
+          "SETUP_HASH=$hash" >> $env:GITHUB_ENV
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
-      - run: |
-          if (!(Test-Path "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe")) { choco install innosetup -y }
-          $version=$env:GITHUB_REF_NAME.Substring(1)
-          ./installer/build.ps1 -Version $version
-          $file="artifacts/ScrollSnap-Setup-$version.exe"
-          $hash=(Get-FileHash $file).Hash
-          "$hash  ScrollSnap-Setup-$version.exe" | Set-Content "$file.sha256" -Encoding ascii
-          "SETUP_HASH=$hash" >> $env:GITHUB_ENV
-          "SETUP_VERSION=$version" >> $env:GITHUB_ENV
+          node-version: 24.23.0
       - run: npm ci
         working-directory: website
       - run: npm run build
@@ -52,11 +130,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/dist
-      - env:
+      - name: Create GitHub release
+        env:
           GH_TOKEN: ${{ github.token }}
+        shell: pwsh
         run: |
-          $file="artifacts/ScrollSnap-Setup-$env:SETUP_VERSION.exe"
-          gh release create $env:GITHUB_REF_NAME $file "$file.sha256" --verify-tag --generate-notes
+          $assets=Get-ChildItem artifacts/velopack -File | ForEach-Object { $_.FullName }
+          if (!$assets) { throw 'No Velopack release assets were produced' }
+          gh release create $env:GITHUB_REF_NAME $assets --verify-tag --generate-notes --title "ScrollSnap $env:SETUP_VERSION"
   deploy:
     needs: release
     runs-on: ubuntu-latest

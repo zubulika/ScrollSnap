@@ -27,7 +27,7 @@ public sealed class Scroller
         catch (Exception) { }
         return false;
     }
-    public async Task<Mat> Run(Rect r, int delay, Func<Mat, Mat, Mat, Mat> append)
+    public async Task<Mat> Run(Rect r, int delay, Func<Mat, Mat, Mat, Mat> append, CaptureSession controls)
     {
         var p = new Point(r.X + r.Width / 2, r.Y + r.Height / 2);
         Screen.GetCursorPos(out var original);
@@ -41,10 +41,11 @@ public sealed class Scroller
             previous = await frames.Next();
             result = previous.Clone();
             int limit = Math.Min(30000, 90000000 / r.Width);
-            for (int i = 0; i < 300 && !Escape() && result.Rows < limit; i++)
+            for (int i = 0; i < 300 && !Escape() && !controls.IsFinished && result.Rows < limit; i++)
             {
+                if (controls.IsCancelled) throw new OperationCanceledException();
                 if (Screen.WindowFromPoint(p) != target) break;
-                if (!await Task.Run(() => Automation(p)))
+                if (controls.Automatic && !await Task.Run(() => Automation(p)))
                 {
                     Screen.GetCursorPos(out var cursor);
                     if (cursor != p) break;
@@ -55,7 +56,7 @@ public sealed class Scroller
                 Mat current = await frames.Next();
                 try
                 {
-                    for (int j = 0; j < 12 && !Escape(); j++)
+                    for (int j = 0; j < 12 && !Escape() && !controls.IsFinished; j++)
                     {
                         await Task.Delay(75);
                         var next = await frames.Next();
@@ -63,7 +64,11 @@ public sealed class Scroller
                         current.Dispose(); current = next;
                         if (settled) break;
                     }
-                    if (Cv2.Norm(previous, current) == 0) break;
+                    if (Cv2.Norm(previous, current) == 0)
+                    {
+                        if (controls.Automatic) break;
+                        continue;
+                    }
                     var joined = append(result, previous, current);
                     if (joined.Rows > limit) { joined.Dispose(); break; }
                     result.Dispose(); result = joined;
@@ -71,6 +76,7 @@ public sealed class Scroller
                 }
                 finally { current.Dispose(); }
             }
+            if (controls.IsCancelled) throw new OperationCanceledException();
             var output = result; result = null; return output;
         }
         finally

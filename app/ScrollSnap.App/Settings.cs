@@ -1,21 +1,24 @@
 using System.IO;
 using System.Text.Json;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
 using Microsoft.Win32;
-using CommunityToolkit.Mvvm.Input;
 namespace ScrollSnap.App;
 
 public sealed partial class Program
 {
-    record Options(string Shortcut, int Delay, string Folder, bool Copy);
+    internal sealed record Options(string Shortcut, int Delay, string Folder, bool Copy, bool SoundEffects = true);
     static readonly string Config = Path.Combine(Home, "settings.json");
+    const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     Options options = new("Ctrl+Shift+S", 180, Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), false);
     int active;
+    SettingsWindow? settingsWindow;
     bool Bind(string text)
     {
-        if (new KeyGestureConverter().ConvertFromInvariantString(text) is not KeyGesture key || key.Modifiers == 0) return false;
+        KeyGesture? key;
+        try { key = new KeyGestureConverter().ConvertFromInvariantString(text) as KeyGesture; }
+        catch (Exception ex) when (ex is FormatException or ArgumentException or NotSupportedException) { return false; }
+        if (key is null || key.Modifiers == 0) return false;
         int next = active == 1 ? 2 : 1;
         if (!RegisterHotKey(source.Handle, next, 0x4000 | (uint)key.Modifiers, KeyInterop.VirtualKeyFromKey(key.Key))) return false;
         if (active != 0) UnregisterHotKey(source.Handle, active);
@@ -33,41 +36,63 @@ public sealed partial class Program
     }
     void Settings()
     {
-        using var run = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
-        var panel = new StackPanel { Margin = new Thickness(26) };
-        var window = new Window { Title = "ScrollSnap   /   Settings", Content = panel, Width = 410, SizeToContent = SizeToContent.Height, ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterScreen };
-        TextBox Field(string label, string value)
+        if (settingsWindow is { IsVisible: true } open)
         {
-            panel.Children.Add(new TextBlock { Text = label });
-            var field = new TextBox { Text = value, Padding = new Thickness(8), Margin = new Thickness(0, 5, 0, 16) };
-            panel.Children.Add(field); return field;
+            if (open.WindowState == WindowState.Minimized) open.WindowState = WindowState.Normal;
+            open.Activate();
+            return;
         }
-        var key = Field("Capture shortcut", options.Shortcut);
-        var delay = Field("Scroll delay in milliseconds (60–2000)", options.Delay.ToString());
-        var folder = Field("Save folder", options.Folder);
-        var copy = new CheckBox { Content = "Copy after capture", IsChecked = options.Copy };
-        var startup = new CheckBox { Content = "Start with Windows", IsChecked = run.GetValue("ScrollSnap") != null, Margin = new Thickness(0, 12, 0, 22) };
-        panel.Children.Add(copy); panel.Children.Add(startup);
-        panel.Children.Add(new Button
+        settingsWindow = new SettingsWindow(options, StartsWithWindows(), SaveSettings);
+        settingsWindow.Closed += (_, _) => settingsWindow = null;
+        settingsWindow.Show();
+        settingsWindow.Activate();
+    }
+
+    bool StartsWithWindows()
+    {
+        using var run = Registry.CurrentUser.OpenSubKey(RunKey);
+        return run?.GetValue("ScrollSnap") is not null;
+    }
+
+    string? SaveSettings(Options next, bool startWithWindows)
+    {
+        var previous = options;
+        var bindingChanged = active == 0 || next.Shortcut != previous.Shortcut;
+        if (bindingChanged && !Bind(next.Shortcut)) return "That shortcut is unavailable. Choose another key combination.";
+
+        string? previousStartupValue = null;
+        var startupValueRead = false;
+        try
         {
-            Content = "Save settings",
-            Padding = new Thickness(10),
-            IsDefault = true,
-            Command = new RelayCommand(() =>
+            using var run = Registry.CurrentUser.CreateSubKey(RunKey)
+                ?? throw new InvalidOperationException("Could not open Windows startup settings.");
+            previousStartupValue = run.GetValue("ScrollSnap") as string;
+            startupValueRead = true;
+            if (startWithWindows) run.SetValue("ScrollSnap", $"\"{Environment.ProcessPath}\"");
+            else run.DeleteValue("ScrollSnap", false);
+            File.WriteAllText(Config, JsonSerializer.Serialize(next));
+            options = next;
+            return null;
+        }
+        catch (Exception ex)
+        {
+            if (bindingChanged && !Bind(previous.Shortcut))
+            {
+                if (active != 0) UnregisterHotKey(source.Handle, active);
+                active = 0;
+            }
+            if (startupValueRead)
             {
                 try
                 {
-                    if (!int.TryParse(delay.Text, out int ms) || ms is < 60 or > 2000 || !Directory.Exists(folder.Text)) throw new Exception("Enter a valid delay and existing folder.");
-                    if ((active == 0 || key.Text != options.Shortcut) && !Bind(key.Text)) throw new Exception("Choose another shortcut.");
-                    options = new(key.Text, ms, folder.Text, copy.IsChecked == true);
-                    File.WriteAllText(Config, JsonSerializer.Serialize(options));
-                    if (startup.IsChecked == true) run.SetValue("ScrollSnap", $"\"{Environment.ProcessPath}\"");
-                    else run.DeleteValue("ScrollSnap", false);
-                    window.Close();
+                    using var run = Registry.CurrentUser.CreateSubKey(RunKey);
+                    if (previousStartupValue is null) run?.DeleteValue("ScrollSnap", false);
+                    else run?.SetValue("ScrollSnap", previousStartupValue);
                 }
-                catch (Exception ex) { MessageBox.Show(ex.Message); }
-            })
-        });
-        window.ShowDialog();
+                catch (Exception rollbackError) { Serilog.Log.Warning(rollbackError, "Could not restore Windows startup preference"); }
+            }
+            Serilog.Log.Warning(ex, "Could not save preferences");
+            return "Could not save your settings. Check your permissions and try again.";
+        }
     }
 }

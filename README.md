@@ -1,29 +1,32 @@
 # ScrollSnap
 
-Windows 10 1903+ and Windows 11, x64. Local vertical scrolling screenshots.
+Windows 10 1903+ and Windows 11, x64. ScrollSnap captures and stitches local vertical screenshots.
 
-Run ScrollSnap.App, right-click its navy tray icon for Settings or press Ctrl+Shift+S. Drag inside the scrolling pane or click a window. Leave the pointer still during capture. Esc cancels selection or finishes a running scan. Mark draws a rectangle. Crop keeps the region you drag. Reset restores the original.
+Run ScrollSnap.App; it stays in the notification area. Press Ctrl+Shift+S or choose Capture from the tray menu. Scrollable areas exposed through Windows UI Automation are highlighted while selecting; click a highlighted pane or drag a custom region. Auto mode scrolls for you. Choose Wheel to scroll the page yourself, then choose Finish to review the stitched image or Discard to abandon it. Esc cancels selection or finishes a running capture. Keep the pointer over the target while capturing. Review supports Mark, Crop, Reset, Copy, and PNG/JPEG/PDF export. Optional locally generated capture chimes can be disabled in Settings.
 
 ## Development
 
-Install .NET 8 SDK, Visual Studio's desktop C++ redistributable (x64), Node 24 and Inno Setup 6. Open app/ScrollSnap.sln in Visual Studio or use PowerShell from the repository root.
+Install the .NET 8 SDK, Visual Studio's desktop C++ redistributable (x64), Node 24 and the pinned Velopack CLI (`dotnet tool install --global vpk --version 1.2.161`). Open app\ScrollSnap.sln in Visual Studio or use PowerShell from the repository root.
+
+For the development shell, run `.\dev.ps1` from the repository root in PowerShell. This starts the app under the .NET SDK's `dotnet watch` in Debug mode. Supported C# edits are applied with Hot Reload; edits that cannot be applied to the running process trigger a rebuild and app restart. WPF XAML Hot Reload is available when running under Visual Studio with its debugger attached; from the shell, XAML and other rebuild-required edits restart the app. A restart resets the app's in-memory state. Press Ctrl+C in the shell to stop the watcher and app. To launch once without watching, use `dotnet run --project app\ScrollSnap.App`.
 
     dotnet build app
     dotnet test app
-    dotnet run --project app/ScrollSnap.App
-    ./installer/build.ps1 -Version 0.1.0
+    .\installer\build.ps1 -Version 0.1.0
     Set-Location website
     npm ci
     npm run dev
 
-The installer is written to artifacts. The dev site uses http://localhost:48371. Run npm run build for static output. Configure GitHub Pages to deploy from Actions before pushing a vX.Y.Z tag. Release builds supply the exact installer link and SHA256. Development links to the latest release.
+The Velopack installer is written to `artifacts\velopack`. For a local app smoke test, run `dotnet test app`, then `dotnet run --project app\ScrollSnap.App`; use a long, ordinary web page, try both Auto and Wheel modes, Finish and Discard, and verify review, copy, and export. These checks exercise real Windows capture and input and should be repeated on the Windows versions, DPI scales, and target apps you plan to support. The current automated suite covers stitching and core capture-session state, not interactive UI, installation, or end-to-end screenshots, so a successful build/test run alone does not establish production readiness.
+
+The dev site uses http://localhost:48371. Run `npm run build` for static output. GitHub Actions verifies pull requests and pushes to `main` with .NET tests, CodeQL, NuGet/npm dependency audits, and a website build; any NuGet vulnerability and high/critical npm advisory blocks a release. Pushing a `vX.Y.Z` tag runs the same gates, then builds and publishes the Windows Velopack installer, full package, update feed and (when a prior Velopack release is available) delta package before deploying GitHub Pages. Configure GitHub Pages to use Actions before the first tagged release. Release downloads include a SHA256 checksum. The first Velopack release establishes the delta base; if no prior Velopack package exists, users receive the full update instead. Users of the previous Inno Setup installer must install the first Velopack release manually before future updates can be automatic.
 
 ## Limits
 
 Capture reads visible pixels. Keep other windows off the target and avoid private material. Windows Graphics Capture uses a monitor session on Windows 10 2004+, with BitBlt for older builds, cross-monitor selections and failures. Protected surfaces can appear black. Elevated apps, nested panes and custom-rendered scrollbars may ignore input. UI Automation takes precedence over wheel injection and message delivery. The app leaves the document scrolled.
 
-Sticky headers, footers and narrow scrollbars are detected heuristically. Animation, repeating rows, blank space, hover effects or large scroll steps can create seams or stop capture. Safety limits are 300 steps, 30,000 rows or about 90 megapixels. Large images require ample memory. Horizontal scrolling and native ARM64 builds are deferred.
+Scrollable-pane highlighting depends on the target app exposing UI Automation scroll patterns; otherwise drag the region manually. Sticky headers, footers and narrow scrollbars are detected heuristically. Animation, repeating rows, blank space, hover effects or large scroll steps can create seams or stop capture. Safety limits are 300 steps, 30,000 rows or about 90 megapixels. Large images require ample memory. Horizontal scrolling and native ARM64 builds are deferred.
 
-No telemetry or updater. Settings and diagnostic logs are in %LOCALAPPDATA%/ScrollSnap. Clipboard history and sync follow Windows preferences. Unsigned preview installers may trigger SmartScreen.
+No telemetry. Velopack-installed releases check GitHub for updates at startup and from the tray menu; when an update is found, the app asks before downloading and restarting, and Velopack uses a delta when available with a full-package fallback. Builds installed with the previous Inno Setup installer cannot update themselves because those already-shipped binaries have no updater; users must install the first Velopack release once, after which future updates are automatic. Settings and diagnostic logs are in %LOCALAPPDATA%/ScrollSnap. Clipboard history and sync follow Windows preferences. Unsigned preview installers may trigger SmartScreen.
 
 MIT. Third-party dependencies retain their own licenses.

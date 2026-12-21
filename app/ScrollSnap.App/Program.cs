@@ -5,9 +5,11 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
+using CommunityToolkit.Mvvm.Input;
 using H.NotifyIcon;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
+using Velopack;
 
 namespace ScrollSnap.App;
 
@@ -21,6 +23,7 @@ public sealed partial class Program : Application
     [STAThread]
     public static void Main()
     {
+        VelopackApp.Build().Run();
         Directory.CreateDirectory(Home);
         Log.Logger = new LoggerConfiguration().WriteTo.File(Path.Combine(Home, "snap-.log"), rollingInterval: RollingInterval.Day, retainedFileCountLimit: 7).CreateLogger();
         using var services = new ServiceCollection().AddSingleton<Program>().BuildServiceProvider();
@@ -38,13 +41,17 @@ public sealed partial class Program : Application
         }
         Item("Capture", Capture);
         Item("Settings", Settings);
+        Item("Check for updates", () => _ = CheckForUpdates(true));
         Item("Exit", Shutdown);
         tray.ContextMenu = menu;
         tray.ToolTipText = "ScrollSnap";
         tray.IconSource = BitmapFrame.Create(new Uri("pack://application:,,,/snap.ico"));
+        tray.LeftClickCommand = new RelayCommand(Settings);
+        tray.DoubleClickCommand = new RelayCommand(Settings);
         tray.ForceCreate();
         source.AddHook(Hook);
         LoadSettings();
+        Dispatcher.BeginInvoke(new Action(() => _ = CheckForUpdates(false)));
     }
     nint Hook(nint h, int msg, nint w, nint l, ref bool handled)
     {
@@ -60,7 +67,5 @@ public sealed partial class Program : Application
         Log.CloseAndFlush();
     }
 }
-
-
 
 

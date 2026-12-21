@@ -19,6 +19,8 @@ public sealed partial class Program
     {
         if (busy) return;
         busy = true;
+        CaptureSession? session = null;
+        CaptureOverlay? overlay = null;
         try
         {
             var selector = new Selector();
@@ -27,13 +29,27 @@ public sealed partial class Program
             if (r.Width < 16 || r.Height < 32) return;
             await Task.Delay(220);
 
-            using var image = await new Scroller().Run(r, options.Delay, Stitch.Join);
+            session = new CaptureSession();
+            overlay = new CaptureOverlay(session, r);
+            overlay.Show();
+            if (options.SoundEffects) CueLibrary.Begin();
+            using var image = await new Scroller().Run(r, options.Delay, Stitch.Join, session);
+            overlay.Close(); overlay = null;
+            if (options.SoundEffects) CueLibrary.Complete();
             var bitmap = ImageOf(image);
             new Viewer(bitmap, options.Folder).Show();
             if (options.Copy) Clipboard.SetImage(bitmap);
         }
+        catch (OperationCanceledException)
+        {
+            if (options.SoundEffects) CueLibrary.Cancel();
+        }
         catch (Exception ex) { Log.Error(ex, "Capture failed"); MessageBox.Show(ex.Message); }
-        finally { busy = false; }
+        finally
+        {
+            if (overlay?.IsLoaded == true) overlay.Close();
+            busy = false;
+        }
     }
 }
 
