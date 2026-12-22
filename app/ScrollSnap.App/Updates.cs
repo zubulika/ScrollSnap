@@ -8,7 +8,7 @@ namespace ScrollSnap.App;
 
 public sealed partial class Program
 {
-    const string UpdateFeedBaseUrl = "https://scrollsnap.lmlogics.com/api/updates";
+    const string UpdateFeedBaseUrl = "https://scrollsnapper.lmlogics.com/api/updates";
     int updateCheckRunning;
 
     async Task CheckForUpdates(bool showNoUpdate)
